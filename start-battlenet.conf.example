@@ -1,0 +1,82 @@
+# Copy to start-battlenet.conf and uncomment what you want to override.
+
+### DOCS ###
+# Proton:         https://github.com/ValveSoftware/Proton
+# CachyOS gaming: https://wiki.cachyos.org/configuration/gaming/#environment-variables
+# proton-cachyos: https://github.com/CachyOS/proton-cachyos
+
+### WoW in-game commands ###
+# ZOOM HACK      -> /console cameraDistanceMaxZoomFactor 2.6
+# ZOOM SMOOTHING -> /console CameraReduceUnexpectedMovement 1
+# SHARPEN HACK   -> /console set ResampleAlwaysSharpen 1
+
+### Per-user overrides ###
+
+#GAMES_DIR="$HOME/Games/Battlenet"
+#SHADER_CACHE_DIR="$HOME/.cache/wow_shader_cache"
+#ICON_PATH="$HOME/.local/share/icons/battlenet.png"
+
+# proton-cachyos = native runtime (broken with system Nettle 4.0 -- CachyOS ECC bug)
+# proton-cachyos-slr = Steam Linux Runtime, isolated Nettle 3.x
+#PROTON_VARIANT="proton-cachyos-slr"
+
+#PROTON_SEARCH_PATHS=(
+#  "/usr/share/steam/compatibilitytools.d"
+#  "$HOME/.steam/root/compatibilitytools.d"
+#  "$HOME/.local/share/Steam/compatibilitytools.d"
+#  "$HOME/.var/app/com.valvesoftware.Steam/.steam/steam/compatibilitytools.d"
+#)
+
+#WOW_EXE="/run/media/games/Wine/World of Warcraft/_retail_/Wow.exe"
+#DEBUG=0
+
+### Optional Proton env vars (uncomment to enable) ###
+
+# Sync -- NTSync auto-enabled on proton-cachyos / GE-Proton 10+ + kernel 6.14+
+# Verify: ls /dev/ntsync
+#export PROTON_USE_NTSYNC=1
+#export PROTON_NO_ESYNC=1
+#export PROTON_NO_FSYNC=1
+
+# Wayland (disables Steam Overlay)
+#export PROTON_ENABLE_WAYLAND=1
+
+# HDR
+#export PROTON_ENABLE_HDR=1
+
+# DirectX 12 / vkd3d-proton (AMD/RADV preferred; Nvidia: DX11+DXVK safer)
+# https://github.com/HansKristian-Work/vkd3d-proton
+#export PROTON_ENABLE_VKD3D=1
+#export VKD3D_FEATURE_LEVEL=12_1
+#export VKD3D_SHADER_MODEL=6_6
+#export VKD3D_FRAME_RATE=144
+
+# AMD Radeon
+#export AMD_VULKAN_ICD=RADV
+# FSR4 (GE-Proton only; on proton-cachyos ships with vkd3d-proton)
+#export PROTON_FSR4_UPGRADE=1
+#export PROTON_FSR4_INDICATOR=1
+
+# NVIDIA
+#export PROTON_NVIDIA_LIBS=1
+#export PROTON_ENABLE_NVAPI=1
+#export PROTON_DLSS_UPGRADE=1
+#export PROTON_DLSS_INDICATOR=1
+# Ray-Tracing
+#export VKD3D_CONFIG=dxr
+#export VKD3D_CONFIG=dxr12
+# Advanced
+#export PROTON_NVIDIA_NVCUDA=1
+#export PROTON_NVIDIA_NVENC=1
+#export PROTON_NVIDIA_NVML=1
+#export PROTON_NVIDIA_NVOPTIX=1
+#export PROTON_NVIDIA_LIBS_NO_32BIT=1
+
+# Shader cache
+#export STAGING_SHARED_MEMORY=1
+#export __GL_SHADER_DISK_CACHE=1
+#export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
+
+# Misc
+#export PROTON_NO_WM_DECORATION=1
+#export MANGOHUD=1
